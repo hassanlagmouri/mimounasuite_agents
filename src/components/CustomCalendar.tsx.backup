@@ -1,0 +1,270 @@
+// src/components/CustomCalendar.tsx
+import React, { useRef, useEffect } from 'react';
+import FullCalendar from '@fullcalendar/react';
+import dayGridPlugin from '@fullcalendar/daygrid';
+import timeGridPlugin from '@fullcalendar/timegrid';
+import interactionPlugin from '@fullcalendar/interaction';
+import { DateSelectArg, EventClickArg, DatesSetArg, ViewMountArg } from '@fullcalendar/core';
+import { Box, useTheme, Backdrop, CircularProgress, Typography, Fade } from '@mui/material';
+
+interface CustomCalendarProps {
+  onDateSelect: (selectInfo: DateSelectArg) => void;
+  onEventClick: (clickInfo: EventClickArg) => void;
+  onDatesSet: (datesSetArg: DatesSetArg) => void;
+  onViewMount: (viewMountArg: ViewMountArg) => void;
+  events: any[];
+  loading?: boolean;
+}
+
+const CustomCalendar: React.FC<CustomCalendarProps> = ({
+  onDateSelect,
+  onEventClick,
+  onDatesSet,
+  onViewMount,
+  events,
+  loading = false,
+}) => {
+  const theme = useTheme();
+  const calendarRef = useRef<FullCalendar>(null);
+
+  useEffect(() => {
+    // Inject custom CSS for FullCalendar
+    const style = document.createElement('style');
+    style.textContent = `
+      .fc {
+        font-family: ${theme.typography.fontFamily};
+      }
+      
+      .fc-toolbar {
+        background: ${theme.palette.primary.main};
+        color: white;
+        padding: 16px;
+        border-radius: 12px 12px 0 0;
+        margin-bottom: 0;
+      }
+      
+      .fc-toolbar-title {
+        color: white;
+        font-weight: 600;
+        font-size: 1.5rem;
+      }
+      
+      .fc-button {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        border-radius: 8px;
+        font-weight: 500;
+        text-transform: none;
+        padding: 8px 16px;
+        transition: all 0.3s ease;
+      }
+      
+      .fc-button:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateY(-1px);
+      }
+      
+      .fc-button:active {
+        transform: translateY(0);
+      }
+      
+      .fc-button-primary:not(:disabled):active {
+        background: rgba(255, 255, 255, 0.3);
+      }
+      
+      .fc-button-primary:not(:disabled):focus {
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+      }
+      
+      .fc-daygrid-day {
+        border: 1px solid ${theme.palette.divider};
+        transition: all 0.2s ease;
+      }
+      
+      .fc-daygrid-day:hover {
+        background-color: ${theme.palette.action.hover};
+      }
+      
+      .fc-daygrid-day-number {
+        color: ${theme.palette.text.primary};
+        font-weight: 500;
+        padding: 8px;
+      }
+      
+      .fc-day-today {
+        background-color: ${theme.palette.primary.light}20;
+      }
+      
+      .fc-day-today .fc-daygrid-day-number {
+        color: ${theme.palette.primary.main};
+        font-weight: 700;
+      }
+      
+      .fc-daygrid-day-events {
+        margin: 2px;
+      }
+      
+      .fc-event {
+        border-radius: 6px;
+        border: none;
+        padding: 2px 6px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: all 0.2s ease;
+      }
+      
+      .fc-event:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+      
+      .fc-daygrid-event {
+        margin: 1px 0;
+      }
+      
+      .fc-timegrid-event {
+        border-radius: 6px;
+        border: none;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      
+      .fc-col-header-cell {
+        background: ${theme.palette.background.paper};
+        color: ${theme.palette.text.primary};
+        font-weight: 600;
+        padding: 12px 8px;
+        border: 1px solid ${theme.palette.divider};
+      }
+      
+      .fc-scrollgrid {
+        border: 1px solid ${theme.palette.divider};
+        border-radius: 0 0 12px 12px;
+      }
+      
+      .fc-scrollgrid-sync-table {
+        border-radius: 0 0 12px 12px;
+      }
+      
+      .fc-daygrid-day-frame {
+        min-height: 100px;
+      }
+      
+      .fc-timegrid-slot {
+        height: 2.5em;
+      }
+      
+      .fc-timegrid-slot-label {
+        color: ${theme.palette.text.secondary};
+        font-size: 0.8rem;
+      }
+      
+      .fc-timegrid-axis {
+        color: ${theme.palette.text.secondary};
+      }
+      
+      .fc-timegrid-event-harness {
+        border-radius: 6px;
+      }
+    `;
+    document.head.appendChild(style);
+
+    return () => {
+      document.head.removeChild(style);
+    };
+  }, [theme]);
+
+  return (
+    <Box
+      sx={{
+        position: 'relative',
+        '& .fc': {
+          borderRadius: 2,
+          overflow: 'hidden',
+          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)',
+        },
+      }}
+    >
+      <FullCalendar
+        ref={calendarRef}
+        plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+        initialView="dayGridMonth"
+        selectable={true}
+        selectMirror={true}
+        select={onDateSelect}
+        eventClick={onEventClick}
+        events={events}
+        height="600px"
+        headerToolbar={{
+          left: 'prev,next today',
+          center: 'title',
+          right: 'dayGridMonth,timeGridWeek,timeGridDay',
+        }}
+        datesSet={onDatesSet}
+        viewDidMount={onViewMount}
+        dayMaxEvents={3}
+        moreLinkClick="popover"
+        eventDisplay="block"
+        eventTextColor="#ffffff"
+        eventBorderColor="transparent"
+        nowIndicator={true}
+        dayHeaderFormat={{ weekday: 'short' }}
+        buttonText={{
+          today: 'Today',
+          month: 'Month',
+          week: 'Week',
+          day: 'Day',
+        }}
+      />
+      
+      {/* Loading Overlay */}
+      <Fade in={loading}>
+        <Backdrop
+          open={loading}
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: 'rgba(255, 255, 255, 0.8)',
+            backdropFilter: 'blur(2px)',
+            zIndex: 1000,
+            borderRadius: 2,
+          }}
+        >
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 2,
+            }}
+          >
+            <CircularProgress 
+              size={48} 
+              thickness={4}
+              sx={{ 
+                color: theme.palette.primary.main,
+              }}
+            />
+            <Typography 
+              variant="body1" 
+              sx={{ 
+                fontWeight: 500,
+                color: theme.palette.text.primary,
+              }}
+            >
+              Loading reservations...
+            </Typography>
+          </Box>
+        </Backdrop>
+      </Fade>
+    </Box>
+  );
+};
+
+export default CustomCalendar;

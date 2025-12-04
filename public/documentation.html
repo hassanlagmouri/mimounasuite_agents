@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Mimouna Reservations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(25, 118, 210, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content-wrapper {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .table-of-contents {
+            background: #f8f9fa;
+            border-left: 4px solid #1976d2;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .table-of-contents h2 {
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .table-of-contents ul {
+            list-style: none;
+        }
+
+        .table-of-contents li {
+            margin: 10px 0;
+        }
+
+        .table-of-contents a {
+            color: #1976d2;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .table-of-contents a:hover {
+            color: #1565c0;
+            transform: translateX(5px);
+        }
+
+        section {
+            margin-bottom: 50px;
+            scroll-margin-top: 20px;
+        }
+
+        h2 {
+            color: #1976d2;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #1976d2;
+        }
+
+        h3 {
+            color: #1565c0;
+            font-size: 1.5rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            color: #333;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(25, 118, 210, 0.15);
+            border-color: #1976d2;
+        }
+
+        .feature-card h4 {
+            color: #1976d2;
+            margin-top: 0;
+            font-size: 1.1rem;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            border-color: #1976d2;
+            color: #0d47a1;
+        }
+
+        .alert-warning {
+            background: #fff3e0;
+            border-color: #f57c00;
+            color: #e65100;
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            border-color: #4caf50;
+            color: #1b5e20;
+        }
+
+        .code-block {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #1976d2, #1565c0);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+        }
+
+        .stats-card h4 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .color-legend {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .color-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .color-blue {
+            background: #1976d2;
+        }
+
+        .color-red {
+            background: #EF3C3B;
+        }
+
+        .color-purple {
+            background: #9c27b0;
+        }
+
+        .faq-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #1976d2;
+        }
+
+        .faq-item h4 {
+            color: #1976d2;
+            margin-top: 0;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1976d2;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.4);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #1565c0;
+            transform: translateY(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .content-wrapper {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            h3 {
+                font-size: 1.2rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .screenshot-placeholder {
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            color: #999;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #1976d2;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .emoji {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="emoji">📘</span> Guide d'utilisation - Mimouna Reservations</h1>
+            <p style="text-align: center;">Votre plateforme de gestion de réservations pour Mimouna Suite</p>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="table-of-contents">
+                <h2>Table des matières</h2>
+                <ul>
+                    <li><a href="#introduction">1. Introduction</a></li>
+                    <li><a href="#acces">2. Accès à l'application</a></li>
+                    <li><a href="#interface">3. Interface principale</a></li>
+                    <li><a href="#gestion">4. Gestion des réservations</a></li>
+                    <li><a href="#calendrier">5. Utilisation du calendrier</a></li>
+                    <li><a href="#tableau">6. Vue tableau</a></li>
+                    <li><a href="#admin">7. Fonctionnalités administrateur</a></li>
+                    <li><a href="#faq">8. FAQ et dépannage</a></li>
+                </ul>
+            </div>
+
+            <section id="introduction">
+                <h2>1. Introduction</h2>
+                <p>Bienvenue dans <strong>Mimouna Reservations</strong>, votre plateforme de gestion de réservations pour Mimouna Suite. Cette application vous permet de gérer facilement vos réservations, de visualiser les disponibilités et de coordonner avec les autres agents.</p>
+
+                <h3>Fonctionnalités principales</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>📅 Calendrier interactif</h4>
+                        <p>Visualisez toutes vos réservations sur un calendrier intuitif</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>⚡ Création rapide</h4>
+                        <p>Créez des réservations en quelques clics</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>👁️ Vues multiples</h4>
+                        <p>Basculez entre vue calendrier et vue tableau</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>👥 Gestion des clients</h4>
+                        <p>Suivez les informations de vos clients</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔄 Synchronisation temps réel</h4>
+                        <p>Vos réservations sont synchronisées avec WordPress</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔐 Mode administrateur</h4>
+                        <p>Vue complète pour les gestionnaires</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="acces">
+                <h2>2. Accès à l'application</h2>
+                
+                <h3>Connexion</h3>
+                <ol>
+                    <li>Ouvrez votre navigateur web et accédez à l'URL de l'application</li>
+                    <li>Vous verrez la page de connexion avec le logo Mimouna Suite</li>
+                    <li>Entrez vos identifiants :
+                        <ul>
+                            <li><strong>Nom d'utilisateur</strong> : Votre nom d'utilisateur WordPress</li>
+                            <li><strong>Mot de passe</strong> : Votre mot de passe WordPress</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <div class="screenshot-placeholder">
+                    <img src="./1.png" alt="Page de connexion" style="width: 100%; height: auto;">
+                </div>
+
+                <h3>Mode de connexion</h3>
+                <p>L'application propose deux modes de connexion :</p>
+
+                <h4>Mode Agent (par défaut)</h4>
+                <ul>
+                    <li>Accès à vos propres réservations</li>
+                    <li>Création de nouvelles réservations</li>
+                    <li>Visualisation des réservations des autres agents (sans accès aux détails)</li>
+                </ul>
+
+                <h4>Mode Administrateur</h4>
+                <ul>
+                    <li>Cochez la case <strong>"Mode administrateur"</strong> avant de vous connecter</li>
+                    <li>Accès complet à toutes les réservations</li>
+                    <li>Statistiques avancées</li>
+                    <li>Gestion de toutes les réservations des agents</li>
+                </ul>
+
+                <div class="alert alert-info">
+                    <strong>💡 Astuce :</strong> Si vous êtes un gestionnaire, n'oubliez pas de cocher la case "Mode administrateur" pour avoir accès à toutes les fonctionnalités.
+                </div>
+            </section>
+
+            <section id="interface">
+                <h2>3. Interface principale</h2>
+
+                <div class="screenshot-placeholder">
+                    <img src="./2.png" alt="Interface principale" style="width: 100%; height: auto;">
+                </div>
+
+                <h3>En-tête de l'application</h3>
+                <p>L'en-tête contient tous les éléments essentiels pour naviguer dans l'application :</p>
+
+                <h4><span class="step-number">1</span> Logo Mimouna Suite</h4>
+                <p>Cliquez sur le logo pour revenir au tableau de bord principal</p>
+
+                <h4><span class="step-number">2</span> Boutons de vue</h4>
+                <ul>
+                    <li><strong>📅 Vue Calendrier</strong> : Affiche vos réservations dans un calendrier mensuel</li>
+                    <li><strong>📊 Vue Tableau</strong> : Affiche vos réservations dans un tableau détaillé</li>
+                </ul>
+
+                <h4><span class="step-number">3</span> Bouton Aide/Tutoriel</h4>
+                <ul>
+                    <li><strong>Aide</strong> : Accessible pour les nouveaux utilisateurs</li>
+                    <li><strong>Tutoriel</strong> : Accessible pour relancer le tutoriel interactif</li>
+                    <li>Cliquez dessus pour obtenir un guide pas à pas</li>
+                </ul>
+
+                <h4><span class="step-number">4</span> Bouton "Nouvelle Réservation"</h4>
+                <ul>
+                    <li>Cliquez pour ouvrir le formulaire de création de réservation</li>
+                    <li>Accessible depuis n'importe quelle page</li>
+                </ul>
+
+                <h4><span class="step-number">5</span> Menu utilisateur</h4>
+                <ul>
+                    <li>Affiche votre nom d'utilisateur</li>
+                    <li>Cliquez sur votre avatar pour accéder :
+                        <ul>
+                            <li><strong>Profil</strong> : Gérer vos informations personnelles</li>
+                            <li><strong>Déconnexion</strong> : Se déconnecter de l'application</li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="gestion">
+                <h2>4. Gestion des réservations</h2>
+
+                <h3>Créer une nouvelle réservation</h3>
+                <p>Il existe deux façons de créer une réservation :</p>
+
+                <h4>Méthode 1 : Via le bouton "Nouvelle Réservation"</h4>
+                <ol>
+                    <li>Cliquez sur le bouton <strong>"Nouvelle Réservation"</strong> dans l'en-tête</li>
+                    <li>Un formulaire s'ouvrira avec les champs suivants :
+                        <ul>
+                            <li><strong>Dates</strong> : Date d'arrivée et date de départ</li>
+                            <li><strong>Chambre</strong> : Sélectionnez la chambre dans la liste</li>
+                            <li><strong>Informations client</strong> :
+                                <ul>
+                                    <li>Nom complet</li>
+                                    <li>Email</li>
+                                    <li>Nombre d'adultes</li>
+                                    <li>Nombre d'enfants</li>
+                                </ul>
+                            </li>
+                            <li><strong>Prix total</strong> : Montant de la réservation</li>
+                            <li><strong>Notes</strong> : Informations supplémentaires (optionnel)</li>
+                        </ul>
+                    </li>
+                    <li>Cliquez sur <strong>"Enregistrer"</strong> pour créer la réservation</li>
+                </ol>
+
+                <div class="screenshot-placeholder">
+                    <img src="./3.png" alt="Formulaire de création de réservation" style="width: 100%; height: auto;">
+                </div>
+
+                <h4>Méthode 2 : Via le calendrier</h4>
+                <ol>
+                    <li>Dans la vue calendrier, cliquez directement sur une date disponible</li>
+                    <li>Le formulaire s'ouvre avec les dates pré-remplies</li>
+                    <li>Complétez les informations et enregistrez</li>
+                </ol>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Important :</strong> Vous ne pouvez pas créer de réservations sur des dates passées ou déjà réservées par d'autres agents.
+                </div>
+
+                <h3>Voir les détails d'une réservation</h3>
+                <ol>
+                    <li>Cliquez sur une réservation dans le calendrier (bloc coloré)</li>
+                    <li>Une fenêtre s'ouvre avec toutes les informations :
+                        <ul>
+                            <li><strong>Informations de réservation</strong> : Dates, chambre, prix, invités</li>
+                            <li><strong>Informations du client</strong> : Nom, email, notes</li>
+                            <li><strong>Informations de facturation</strong> : Nom, email, téléphone, adresse</li>
+                            <li><strong>Détails supplémentaires</strong> : IDs, agent, services</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <div class="screenshot-placeholder">
+                    <img src="./4.png" alt="Fenêtre de détails d'une réservation" style="width: 100%; height: auto;">
+                </div>
+
+                <h3>Annuler une réservation</h3>
+                <p><strong>Uniquement pour vos propres réservations :</strong></p>
+                <ol>
+                    <li>Ouvrez les détails de la réservation</li>
+                    <li>Cliquez sur le bouton rouge <strong>"Annuler la Réservation"</strong></li>
+                    <li>Confirmez l'annulation dans la fenêtre de confirmation</li>
+                    <li>La réservation sera supprimée du système</li>
+                </ol>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Attention :</strong> Cette action est irréversible. Assurez-vous de vouloir vraiment annuler la réservation.
+                </div>
+            </section>
+
+            <section id="calendrier">
+                <h2>5. Utilisation du calendrier</h2>
+
+                <div class="screenshot-placeholder">
+                    <img src="./5.png" alt="Vue calendrier complète" style="width: 100%; height: auto;">
+                </div>
+
+                <h3>Navigation dans le calendrier</h3>
+                
+                <h4>Changer de période</h4>
+                <ul>
+                    <li><strong>Bouton "Précédent"</strong> (←) : Voir le mois/semaine/jour précédent</li>
+                    <li><strong>Bouton "Suivant"</strong> (→) : Voir le mois/semaine/jour suivant</li>
+                    <li><strong>Bouton "Aujourd'hui"</strong> : Revenir à la date actuelle</li>
+                </ul>
+
+                <h4>Changer de vue</h4>
+                <ul>
+                    <li><strong>Mois</strong> : Vue mensuelle (par défaut)</li>
+                    <li><strong>Semaine</strong> : Vue hebdomadaire</li>
+                    <li><strong>Jour</strong> : Vue journalière détaillée</li>
+                </ul>
+
+                <h3>Comprendre les couleurs</h3>
+                
+                <h4>Pour les agents</h4>
+                <div class="color-legend">
+                    <div class="color-item">
+                        <div class="color-box color-blue" style="background-color: #DEB85C;"></div>
+                        <div>
+                            <strong>Doré</strong><br>
+                            Vos réservations (modifiables)
+                        </div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-box color-red"></div>
+                        <div>
+                            <strong>Rouge</strong><br>
+                            Réservations des autres (lecture seule)
+                        </div>
+                    </div>
+                </div>
+
+                <h4>Pour les administrateurs</h4>
+                <div class="color-legend">
+                    <div class="color-item">
+                        <div class="color-box color-blue" style="background-color: #DEB85C;"></div>
+                        <div>
+                            <strong>Doré</strong><br>
+                            Toutes les réservations (modifiables)
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section id="tableau">
+                <h2>6. Vue tableau</h2>
+
+                <h3>Accéder à la vue tableau</h3>
+                <ol>
+                    <li>Cliquez sur l'icône <strong>📊 Vue Tableau</strong> dans l'en-tête</li>
+                    <li>La vue tableau affiche toutes vos réservations dans un format tabulaire</li>
+                </ol>
+
+                <div class="screenshot-placeholder">
+                    <img src="./6.png" alt="Vue tableau" style="width: 100%; height: auto;">
+                </div>
+
+                <h3>Colonnes du tableau</h3>
+                <p>Le tableau affiche les informations suivantes :</p>
+                <ul>
+                    <li><strong>Client</strong> : Nom et email du client</li>
+                    <li><strong>Chambre</strong> : Nom de la chambre réservée</li>
+                    <li><strong>Arrivée</strong> : Date d'arrivée</li>
+                    <li><strong>Départ</strong> : Date de départ</li>
+                    <li><strong>Prix</strong> : Montant de la réservation</li>
+                    <li><strong>Statut</strong> : Badge indiquant si c'est votre réservation</li>
+                    <li><strong>Agent</strong> : ID de l'agent (mode administrateur uniquement)</li>
+                    <li><strong>Actions</strong> : Boutons d'action</li>
+                </ul>
+
+                <h3>Actions disponibles</h3>
+                <ul>
+                    <li><strong>👁️ Voir les détails</strong> : Ouvre la fenêtre de détails</li>
+                    <li><strong>🗑️ Supprimer</strong> : Annule la réservation (vos réservations uniquement)</li>
+                </ul>
+            </section>
+
+            <section id="admin">
+                <h2>7. Fonctionnalités administrateur</h2>
+
+                <div class="alert alert-info">
+                    <strong>🔐 Accès réservé :</strong> Les fonctionnalités suivantes sont uniquement disponibles en mode administrateur.
+                </div>
+
+                <h3>1. Vue complète des réservations</h3>
+                <ul>
+                    <li>Voir <strong>toutes</strong> les réservations de tous les agents</li>
+                    <li>Accéder aux détails de n'importe quelle réservation</li>
+                    <li>Visualiser les informations complètes des clients</li>
+                </ul>
+
+                <h3>2. Identification des agents</h3>
+                <ul>
+                    <li>Dans le tableau, colonne <strong>"Agent"</strong> affichant l'ID de l'agent</li>
+                    <li>Dans les détails, badge indiquant l'agent responsable</li>
+                    <li>Les événements affichent le propriétaire</li>
+                </ul>
+
+                <h3>3. Gestion flexible</h3>
+                <ul>
+                    <li>Cliquer sur n'importe quelle date, même avec réservations existantes</li>
+                    <li>Pas de restrictions sur la visualisation</li>
+                    <li>Interface adaptée au rôle d'administrateur</li>
+                </ul>
+
+                <h3>4. Différences visuelles</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>Agent standard</h4>
+                        <ul>
+                            <li>Réservations rouges = non cliquables</li>
+                            <li>Jours grisés = non sélectionnables</li>
+                            <li>Accès limité aux propres réservations</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Administrateur</h4>
+                        <ul>
+                            <li>Toutes les réservations cliquables</li>
+                            <li>Tous les jours sélectionnables</li>
+                            <li>Badge "Mode Administrateur" visible</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="faq">
+                <h2>9. FAQ et dépannage</h2>
+
+                <h3>Questions fréquentes</h3>
+
+                <div class="faq-item">
+                    <h4>❓ Je ne peux pas cliquer sur une réservation rouge, pourquoi ?</h4>
+                    <p><strong>Réponse :</strong> Les réservations rouges appartiennent à d'autres agents. En tant qu'agent, vous ne pouvez voir que les détails de vos propres réservations (bleues). Si vous êtes administrateur, connectez-vous en mode administrateur.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>❓ Comment créer une réservation sur plusieurs jours ?</h4>
+                    <p><strong>Réponse :</strong> Cliquez sur la date de début souhaitée, puis dans le formulaire, sélectionnez la date de fin. Le système calculera automatiquement le nombre de jours.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>❓ Puis-je modifier une réservation existante ?</h4>
+                    <p><strong>Réponse :</strong> Actuellement, vous devez annuler la réservation existante et en créer une nouvelle. L'édition directe sera disponible dans une prochaine version.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>❓ Les réservations sont-elles synchronisées avec WordPress ?</h4>
+                    <p><strong>Réponse :</strong> Oui, toutes les réservations créées via l'application sont automatiquement synchronisées avec votre site WordPress CozyStay.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>❓ Que signifient les différentes couleurs sur le calendrier ?</h4>
+                    <p><strong>Réponse :</strong></p>
+                    <ul>
+                        <li><strong>Doré</strong> : Vos réservations</li>
+                        <li><strong>Rouge</strong> : Réservations des autres agents (agents)</li>
+                        <li><strong>Doré</strong> : Réservations des autres agents (administrateurs)</li>
+                    </ul>
+                </div>
+
+                <div class="faq-item">
+                    <h4>❓ Comment actualiser les données ?</h4>
+                    <p><strong>Réponse :</strong> Les données se rechargent automatiquement lorsque vous changez de vue (mois, semaine, jour) dans le calendrier. Vous pouvez aussi vous reconnecter pour forcer une actualisation complète.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>❓ Puis-je créer une réservation pour hier ?</h4>
+                    <p><strong>Réponse :</strong> Non, l'application ne permet pas de créer des réservations sur des dates passées pour éviter les erreurs.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>❓ Combien de réservations puis-je créer ?</h4>
+                    <p><strong>Réponse :</strong> Il n'y a pas de limite. Vous pouvez créer autant de réservations que nécessaire.</p>
+                </div>
+
+                <h3>Problèmes courants et solutions</h3>
+
+                <div class="alert alert-warning">
+                    <h4>🔧 Je ne vois pas mes réservations</h4>
+                    <p><strong>Solutions :</strong></p>
+                    <ol>
+                        <li>Vérifiez que vous êtes dans la bonne période (mois/semaine)</li>
+                        <li>Essayez de changer de vue puis de revenir</li>
+                        <li>Déconnectez-vous et reconnectez-vous</li>
+                        <li>Vérifiez que les réservations existent dans WordPress</li>
+                    </ol>
+                </div>
+
+                <div class="alert alert-warning">
+                    <h4>🔧 Le bouton "Nouvelle Réservation" ne fonctionne pas</h4>
+                    <p><strong>Solutions :</strong></p>
+                    <ol>
+                        <li>Vérifiez votre connexion internet</li>
+                        <li>Actualisez la page (F5)</li>
+                        <li>Déconnectez-vous et reconnectez-vous</li>
+                        <li>Contactez votre administrateur système</li>
+                    </ol>
+                </div>
+
+                <div class="alert alert-warning">
+                    <h4>🔧 Je suis administrateur mais je vois les restrictions d'agent</h4>
+                    <p><strong>Solutions :</strong></p>
+                    <ol>
+                        <li>Déconnectez-vous</li>
+                        <li>Reconnectez-vous avec vos identifiants</li>
+                    </ol>
+                </div>
+
+                <div class="alert alert-warning">
+                    <h4>🔧 Le calendrier ne charge pas</h4>
+                    <p><strong>Solutions :</strong></p>
+                    <ol>
+                        <li>Vérifiez votre connexion internet</li>
+                        <li>Actualisez la page complètement (Ctrl+F5 ou Cmd+R)</li>
+                        <li>Videz le cache de votre navigateur</li>
+                        <li>Essayez avec un autre navigateur (Chrome, Firefox, Safari)</li>
+                    </ol>
+                </div>
+
+                <div class="alert alert-warning">
+                    <h4>🔧 Les informations ne s'enregistrent pas</h4>
+                    <p><strong>Solutions :</strong></p>
+                    <ol>
+                        <li>Vérifiez que tous les champs obligatoires sont remplis</li>
+                        <li>Vérifiez que les dates sont cohérentes (date de fin après date de début)</li>
+                        <li>Vérifiez votre connexion internet</li>
+                        <li>Contactez votre administrateur système</li>
+                    </ol>
+                </div>
+
+                <h3>Support technique</h3>
+                <p>Si vous rencontrez un problème non résolu par cette documentation :</p>
+
+                <div class="alert alert-info">
+                    <h4>📞 Contacter le support</h4>
+                    <p><strong>Notez les informations suivantes :</strong></p>
+                    <ul>
+                        <li>Votre nom d'utilisateur</li>
+                        <li>La date et l'heure du problème</li>
+                        <li>Ce que vous essayiez de faire</li>
+                        <li>Le message d'erreur (si affiché)</li>
+                        <li>Une capture d'écran (si possible)</li>
+                    </ul>
+                    <p><strong>Contactez votre administrateur système</strong> avec ces informations</p>
+                </div>
+
+                <h3>Conseils et bonnes pratiques</h3>
+                <div class="alert alert-success">
+                    <h4>✅ Pour une utilisation optimale</h4>
+                    <ul>
+                        <li><strong>Utilisez un navigateur moderne</strong> : Chrome, Firefox, Safari ou Edge (versions récentes)</li>
+                        <li><strong>Vérifiez les dates</strong> : Assurez-vous que les dates de début et de fin sont correctes</li>
+                        <li><strong>Ajoutez des notes</strong> : Utilisez le champ "Notes" pour des informations importantes</li>
+                        <li><strong>Vérifiez régulièrement</strong> : Consultez le calendrier quotidiennement</li>
+                        <li><strong>Mode administrateur</strong> : Si gestionnaire, connectez-vous toujours en mode admin</li>
+                        <li><strong>Informations complètes</strong> : Remplissez le maximum d'informations client</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="glossaire">
+                <h2>Glossaire</h2>
+                <ul>
+                    <li><strong>Agent</strong> : Utilisateur standard qui gère ses propres réservations</li>
+                    <li><strong>Administrateur</strong> : Utilisateur avec accès complet à toutes les réservations</li>
+                    <li><strong>Réservation owned</strong> : Réservation créée par vous-même</li>
+                    <li><strong>Réservation non-owned</strong> : Réservation créée par un autre agent</li>
+                    <li><strong>Vue calendrier</strong> : Affichage des réservations dans un calendrier</li>
+                    <li><strong>Vue tableau</strong> : Affichage des réservations dans une liste</li>
+                    <li><strong>Synchronisation</strong> : Mise à jour automatique entre l'application et WordPress</li>
+                </ul>
+            </section>
+
+            <section id="conclusion">
+                <h2>Conclusion</h2>
+                <div class="alert alert-success">
+                    <p>Merci d'utiliser <strong>Mimouna Reservations</strong> ! Cette application a été conçue pour simplifier la gestion de vos réservations et améliorer la coordination entre les agents.</p>
+                    <p>Pour toute question ou suggestion d'amélioration, n'hésitez pas à contacter votre administrateur système.</p>
+                    <p style="text-align: center; font-size: 1.3rem; margin-top: 20px;"><strong>Bonne utilisation ! 🎉</strong></p>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p><strong>Documentation Mimouna Reservations</strong></p>
+            <p>Version 1.0 - © 2024 Mimouna Suite</p>
+        </footer>
+    </div>
+
+    <a href="#" class="back-to-top" id="backToTop">↑</a>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Print friendly
+        window.addEventListener('beforeprint', () => {
+            document.querySelectorAll('.screenshot-placeholder').forEach(el => {
+                el.style.pageBreakInside = 'avoid';
+            });
+        });
+    </script>
+</body>
+</html>
